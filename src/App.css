@@ -1,38 +1,300 @@
-.App {
-  text-align: center;
+/* ===== Base ===== */
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/*
+  Four-column grid with explicit areas so header + stage share the same center column.
+  [gL] [STAGE] [SIDE] [gR]
+*/
+.app {
+  display: grid;
+  grid-template-columns: 1fr minmax(640px, 1000px) 320px 1fr;
+  grid-template-areas:
+    "gL header side gR"
+    "gL stage  side gR";
+  column-gap: clamp(16px, 2vw, 32px);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vw, 24px);
+  box-sizing: border-box;
+  min-height: 100svh;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Header is in the SAME column as the stage */
+.topbar {
+  grid-area: header;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  padding-left: 25%;
+  align-items: center;     /* hard center */
+  row-gap: clamp(6px, 1vh, 12px);
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+/* Center stage column */
+.stage {
+  grid-area: stage;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  row-gap: clamp(10px, 2vh, 20px);
+  min-width: 0;
+}
+
+/* Right sidebar column */
+.sidebar {
+  padding-top: 120%;
+  grid-area: side;
+  color: #fff;
+  align-self: start;
+}
+
+/* ===== Animated Title (ROYGBIV) ===== */
+.title {
+  margin: 0;                       /* prevent stray shifts */
+  text-align: center;
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 1.1;
+  padding-bottom: clamp(8px, 2vh, 24px);
+  animation: roygbiv 7s linear infinite;
+}
+@keyframes roygbiv {
+  0% { color: red; } 14.285% { color: orange; } 28.571% { color: yellow; }
+  42.857% { color: green; } 57.142% { color: blue; } 71.428% { color: indigo; }
+  85.714% { color: violet; } 100% { color: red; }
+}
+
+.timer {
+  font-weight: 800;
+  font-size: clamp(1rem, 3vw, 2rem);
+  color: rgb(255, 170, 0);
+}
+
+/* ===== Circle + Buttons ===== */
+.Match {
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.25rem, 3.5vw, 3rem);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  border: none;
+  width: clamp(240px, 40vmin, 560px);   /* vmin keeps inside viewport */
+  height: clamp(240px, 40vmin, 560px);
+  border-radius: 70%;
+  color: #000;
+}
+
+.button-row {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+  width: 100%;
+  flex-wrap: nowrap;
 }
 
-.App-link {
-  color: #61dafb;
+.randoButts {
+  font-size: clamp(1.2rem, 3.2vw, 3rem);
+  width: clamp(180px, 28vw, 400px);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  border: none;
+  padding: clamp(10px, 1.8vh, 14px) clamp(12px, 2vw, 18px);
+  background: #eee;
+  color: #000;
+  cursor: pointer;
+  border-radius: 10px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ===== Panels ===== */
+.panel {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.panel-label {
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.panel-value {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 800;
+}
+
+.name-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: #222;
+  color: #fff;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.panel-btn {
+  width: 100%;
+  padding: 12px;
+  font-weight: 800;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 1200px) {
+  /* collapse to centered single column, sidebar below */
+  .app {
+    grid-template-columns: 1fr minmax(0, 900px) 1fr;
+    grid-template-areas:
+      "gL header gR"
+      "gL stage  gR"
+      "gL side   gR";
+    row-gap: 16px;
   }
-  to {
-    transform: rotate(360deg);
+  .button-row { flex-wrap: wrap; }
+  .randoButts { width: min(360px, 100%); }
+  .Match {
+    width: clamp(200px, 45vmin, 520px);
+    height: clamp(200px, 45vmin, 520px);
   }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 640px) {
+  .app { row-gap: 14px; padding: 12px; }
+
+  .title { font-size: clamp(1.8rem, 8vw, 3rem); padding-bottom: 12px; }
+  .timer { font-size: clamp(1rem, 4.5vw, 1.4rem); }
+
+  .Match {
+    width: clamp(180px, 55vmin, 420px);
+    height: clamp(180px, 55vmin, 420px);
+  }
+
+  .button-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .randoButts {
+    width: 100%;
+    font-size: clamp(1.1rem, 5vw, 1.6rem);
+    padding: 14px;
+  }
+}
+
+/* ===== Very short screens (landscape phones) ===== */
+@media (max-height: 520px) {
+  .Match {
+    width: clamp(160px, 36vmin, 360px);
+    height: clamp(160px, 36vmin, 360px);
+  }
+}
+/* === GLOBAL SAFETY (put once; can live anywhere near top, but OK here) === */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { overflow-x: hidden; }
+
+/* === PORTRAIT PHONES: final fix (order + sizes + no overflow) === */
+@media (max-width: 640px) and (orientation: portrait) {
+  /* Single centered column; order: title -> game -> name card */
+  .app {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "header"
+      "stage"
+      "side" !important;
+    row-gap: 10px !important;
+    padding: 12px !important;
+    min-height: auto !important;   /* avoid tall blank space */
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .topbar {
+    grid-area: header !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* GAME directly under title, compact */
+  .stage {
+    grid-area: stage !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-content: start !important;
+    row-gap: 8px !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Smaller circle so name card can appear without scrolling */
+  .Match {
+    width: clamp(150px, 42vmin, 320px) !important;
+    height: clamp(150px, 42vmin, 320px) !important;
+  }
+
+  /* Buttons: true full-width, zero overflow */
+  .button-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .randoButts {
+    display: block !important;
+    width: 100% !important;        /* take the container width */
+    max-width: 100% !important;    /* never exceed viewport */
+    font-size: clamp(1rem, 4.2vw, 1.3rem) !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    overflow: hidden;               /* belt & suspenders */
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* NAME CARD right after game, pulled up */
+  .sidebar {
+    width: 100% !important;
+    max-width: 520px !important;
+    padding-top: 0%;
+  }
+
+  .panel {
+    padding: 10px 12px !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+/* Very short portrait/landscape phones: trim a bit more */
+@media (max-height: 520px) and (max-width: 900px) {
+  .Match {
+    width: clamp(140px, 34svh, 300px) !important;
+    height: clamp(140px, 34svh, 300px) !important;
+  }
+  .randoButts { padding-block: 10px !important; }
 }

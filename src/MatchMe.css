@@ -1,0 +1,9 @@
+.Match {
+    font-size: 3rem;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    border:none;
+    width: 500px;
+    height: 500px;
+    border-radius: 70%;
+
+}
