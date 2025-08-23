@@ -184,23 +184,92 @@ html, body {
 }
 
 /* Phone */
-@media (max-width: 640px) {
-  .app { 
-    grid-template-columns: 1fr; 
+/* ===== Mobile: force 3 columns and shrink everything (<= 620px) ===== */
+/* ===== phone layout (<=620px) ===== */
+/* ===== Super simple mobile shrink (<=620px) ===== */
+/* ==== MOBILE TIDY (<= 620px) ==== */
+/* ===== DESKTOP/TABLET: give wrapper a size + overlay the button ===== */
+@media (min-width: 621px) {
+  /* One source of truth for the circle size (matches your old .Match clamps) */
+  .circle-wrapper {
+    position: relative;
+    display: block;
+    width: clamp(240px, 40vmin, 560px);
+    height: clamp(240px, 40vmin, 560px);
+    margin: 0 auto 40px;
+  }
+
+  /* center the ring */
+  .circle-wrapper svg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* center the Match button INSIDE the ring */
+  .circle-wrapper .Match {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 72%;
+    height: 72%;
+    border-radius: 70%;
+  }
+
+  /* stop the global .Match rule from fighting the overlay % size */
+  .Match {
+    width: auto;   /* overridden by .circle-wrapper .Match above */
+    height: auto;  /* overridden by .circle-wrapper .Match above */
+  }
+}
+
+/* ===== MOBILE (<=620px): smaller ring, bigger inner button, scrollable ===== */
+@media (max-width: 620px) {
+  html, body { overflow-y: auto !important; }
+
+  .app {
+    grid-template-columns: 1fr;
     grid-template-areas:
       "header"
       "stage"
       "left"
       "side";
+    row-gap: 12px;
+    padding: 10px;
+    min-height: auto !important;
   }
-  .title { font-size: clamp(1.8rem, 8vw, 3rem); padding-bottom: 12px; }
-  .timer { font-size: clamp(1rem, 4.5vw, 1.4rem); }
-  .Match { width: clamp(180px, 55vmin, 420px); height: clamp(180px, 55vmin, 420px); }
-  .button-row { flex-direction: column; align-items: stretch; gap: 10px; }
-  .randoButts { width: 100%; font-size: clamp(1.1rem, 5vw, 1.6rem); padding: 14px; }
+
+  .circle-wrapper {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(88vw, 340px);
+    height: min(88vw, 340px);
+    margin: 12px auto;
+  }
+
+  .circle-wrapper svg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%; height: 100%;
+  }
+
+  .circle-wrapper .Match {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 78%;
+    height: 78%;
+    border-radius: 70%;
+    font-size: clamp(1rem, 6vw, 2rem);
+  }
+
+  .button-row {
+    display: flex; flex-direction: row; justify-content: center;
+    gap: 10px; flex-wrap: nowrap; width: 100%;
+  }
+  .randoButts { flex: 0 0 30%; max-width: 30%; min-width: 92px; }
 }
 
-@media (max-height: 520px) {
-  .Match { width: clamp(160px, 36vmin, 360px); height: clamp(160px, 36vmin, 360px); }
-  .randoButts { padding-block: 10px; }
-}
+

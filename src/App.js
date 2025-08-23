@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import "./App.css";
 import Button from "./Button";
 import MatchMe from "./MatchMe";
@@ -6,12 +6,17 @@ import RandColor from "./ColorRandomizer";
 import { useCountdown } from "./Timer";
 import { ResponsiveContainer,BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid} from "recharts";
 
+// inside App()
+
+
 function TimerRing({ size = 560, stroke = 10, progress = 1, track = "#2a2a2a", fg = "#f4c430" }) {
+
   const r = (size - stroke) / 2; //lots of circle math
   const c = 2 * Math.PI * r;
   const offset = c * (1 - Math.max(0, Math.min(1, progress)));
   return (
-    <svg width={size} height={size} style={{ position: "absolute", pointerEvents: "none" }}>
+    <svg className="timer-ring" width={size} height={size} pointerEvents="none">
+
       <circle cx={size/2} cy={size/2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
       <circle cx={size/2} cy={size/2} r={r} stroke={fg} strokeWidth={stroke} fill="none"
               strokeDasharray={c} strokeDashoffset={offset} strokeLinecap="round"   //style up the circle
@@ -31,7 +36,20 @@ function App() {
 
   const [round, setRound] = useState(1);
   const [streakHistory, setStreakHistory] = useState([]); 
+  const wrapRef = useRef(null);
+  const [ringSize, setRingSize] = useState(560);
 
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const { width, height } = entries[0].contentRect;
+      // keep it sane
+      setRingSize(Math.max(140, Math.min(width, height)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const [top10, setTop10] = useState(() => {
     try {
@@ -171,16 +189,16 @@ function App() {
 
       
       <section className="stage">
-        <div className="circle-wrapper">  {/* timer ring wraps the circle */}
-          <TimerRing
-            size={580}
-            stroke={12}
-            fg="#f4c430"
-            track="#2a2a2a"
-            progress={inGame ? countdown.remainingMs / totalMs : 1}
-          />
-          <MatchMe color={targetColor} />
-        </div>
+    <div className="circle-wrapper" ref={wrapRef}>
+      <TimerRing
+        size={ringSize}
+        stroke={10}
+        fg="#f4c430"
+        track="#2a2a2a"
+        progress={inGame ? countdown.remainingMs / totalMs : 1}
+      />
+      <MatchMe color={targetColor} />
+    </div>
 
         <div className="button-row">
           <Button label="Color me" color={btnColors[0]} onClick={() => handleButtonClick(0)} />
