@@ -209,7 +209,7 @@ function App() {
               {/* NEW left side */}
         <div className="top10-left panel">
           <div className="panel-label">🏆Top 10 : Best Streaks🔥🔥</div>
-          <div style={{ width: "100%", height: 160 }}>
+          <div className="top10-chart"style={{ width: "100%", height: 160 }}>
             <ResponsiveContainer>
               <BarChart data={barData} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -276,7 +276,9 @@ function App() {
           </>
         )}
       </aside>
+      <footer>Developed by Dallas Chroniger 2025</footer>
     </div>
+    
   );
 }
 
